@@ -1,28 +1,33 @@
-# Leads & Reference Tracker Chrome Extension
+# Leads & Reference Tracker
 
-Leads & Reference Tracker allows you to Collect, track and Save all your leads or references websites from across the web. 
+Leads & Reference Tracker is a Chrome extension for collecting prospect links and research references. Save the current website or paste a link, then organize your list by stage.
 
-This extension is makes tracking your leads and references easy and simple. It saves all your leads or websites in one place. This extension also works well for saving websites overall for essay and marketing research. 
+- Track leads through **New**, **Reviewing**, and **Done**.
+- Search saved titles and URLs, and filter by stage.
+- Export every saved link as CSV for Excel or Power BI, or as a plain-text URL list.
+- Remove individual links or clear the list after confirming.
 
- This extension's features include:
+## Run locally
 
-- Add leads by typing them
-- Add the current browser tab to the list of leads
-- Re-open lead websites with a click
-- Delete all leads
-- Automatically remove duplicate links / leads
-- Download all leads in the form of a text file (.txt)
-- Auto save function so that one can pick up where they left off
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. Select **Load unpacked** and choose the folder containing `manifest.json`.
+3. Open an HTTP or HTTPS website and click the extension icon.
 
-<div align="center">
-  LINK TO CHROME WEB STORE <br>
-  https://tinyurl.com/leadstracker/
-</div>
+## Codebase
 
+- `index.html` and `index.css` define the popup layout and styles.
+- `index.js` handles rendering and user actions.
+- `leads.js` handles URL validation, legacy link conversion, filtering, and CSV formatting.
+- `leads-storage.js` reads and writes saved lead records.
 
-## Author information
-Muhammad Abdul Mannan (corresponding author and repository maintainer) <br />
-Student - University of Toronto <br />
-LinkedIn: www.linkedin.com/in/abdulmannancomp <br />
-Website: http://individual.utoronto.ca/abdulmannan <br />
-Email: abdulmannancomp@gmail.com <br />
+## Implementation
+
+The popup uses Manifest V3, JavaScript ES modules, and CSS Grid and Flexbox. The extension uses the `activeTab` permission to read the current page's URL and title when you save a tab. The popup stores leads in extension-local storage via the Web Storage API, and it reads links saved by the previous version when upgraded under the same extension ID.
+
+The CSV includes the title, URL, stage, and UTC save time. Links carried over from the previous version have a blank save time because the original data did not record one.
+
+[Chrome Web Store](https://tinyurl.com/leadstracker/)
+
+## Author
+
+Muhammad Abdul Mannan · [LinkedIn](https://www.linkedin.com/in/abdulmannancomp)

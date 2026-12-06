@@ -1,21 +1,64 @@
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Leads Tracker</title>
     <link rel="stylesheet" href="index.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script type="module" src="index.js"></script>
 </head>
-
 <body>
-    <input type="text" id="input-el" placeholder="Enter website link">
-    <button id="input-btn">SAVE INPUT</button>
-    <button id="tab-btn">SAVE TAB</button>
-    <button id="delete-btn">DELETE ALL</button>
-    <a href="" id="a"><button class="fa fa-download"></button></a>
-    <ul id="ul-el">
-    </ul>
-
-    <script src="index.js"></script>
+    <main>
+        <header class="top">
+            <div class="brand"><span class="mark" aria-hidden="true">↗</span><h1>Leads Tracker</h1></div>
+            <button id="save-tab" class="primary" type="button" aria-label="Save current tab">Save tab</button>
+        </header>
+        <section class="overview" aria-label="Lead pipeline">
+            <div><strong id="new-count">0</strong><span>New</span></div>
+            <div><strong id="reviewing-count">0</strong><span>Reviewing</span></div>
+            <div><strong id="done-count">0</strong><span>Done</span></div>
+        </section>
+        <form id="add-form" class="row">
+            <input id="url" type="text" inputmode="url" required aria-label="Website address" placeholder="Paste a website link">
+            <button>Add link</button>
+        </form>
+        <section class="library" aria-labelledby="library-title">
+            <header class="list-header">
+                <h2 id="library-title">Saved links <span id="total"></span></h2>
+                <div class="row">
+                    <select id="export-format" aria-label="Export format">
+                        <option value="csv">CSV</option>
+                        <option value="txt">Text</option>
+                    </select>
+                    <button id="export" type="button">Export</button>
+                </div>
+            </header>
+            <div class="row filters">
+                <input id="search" type="search" aria-label="Search saved links" placeholder="Search saved links">
+                <select id="filter" aria-label="Filter by stage">
+                    <option value="">All stages</option>
+                    <option value="new">New</option>
+                    <option value="reviewing">Reviewing</option>
+                    <option value="done">Done</option>
+                </select>
+            </div>
+            <ul id="leads"></ul>
+            <p id="empty"></p>
+        </section>
+        <footer>
+            <p id="status" role="status"></p>
+            <button id="clear" class="quiet" type="button">Clear all</button>
+        </footer>
+        <dialog id="dialog" aria-labelledby="dialog-title">
+            <form method="dialog">
+                <h2 id="dialog-title">Clear all saved links?</h2>
+                <p>This removes every link from your tracker.</p>
+                <div class="row dialog-actions">
+                    <button value="cancel" autofocus>Cancel</button>
+                    <button class="danger" value="clear">Clear all</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
 </body>
-
 </html>

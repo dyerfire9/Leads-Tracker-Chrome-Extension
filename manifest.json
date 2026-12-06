@@ -1,19 +1,18 @@
 {
-    "version": "1.3",
-    "manifest_version": 3,
-    "name": "Leads & Reference Tracker",
-    "description": "This extension makes tracking leads or references easy and simple with an auto save functionality.",
-    "action": {
-        "default_popup": "index.html",
-        "default_icon": "icon.png"
-    },
-    "icons": {
-        "16": "icon.png",
-        "48": "icon.png",
-        "128": "icon.png"
-
-    },
-    "permissions": [
-        "activeTab"
-    ]
+  "version": "1.4",
+  "manifest_version": 3,
+  "name": "Leads & Reference Tracker",
+  "description": "Save browser tabs and website links, organize them by stage, and export your list.",
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "permissions": [
+    "activeTab"
+  ]
 }
